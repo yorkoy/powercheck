@@ -1,14 +1,17 @@
 // PowerCheck report relay: a tiny Cloudflare Worker (free plan) that receives
 // reports from the site's form and posts them as public GitHub issues.
 // Reporters need no account. Nothing is stored here, and IP addresses are never
-// written anywhere (they are only used, if configured, for rate limiting).
+// written anywhere (they are only used, if the optional binding is configured, for rate limiting).
 //
 // Settings (see worker/README.md):
 //   GITHUB_TOKEN    secret: fine-grained token with "Issues: write" on the one repository
 //   GITHUB_REPO     e.g. "your-pseudonym/powercheck"
 //   ALLOWED_ORIGIN  the site's address, e.g. "https://your-pseudonym.github.io" (comma-separate several)
 //   REPORT_LIMITER  optional rate-limit binding
+//   MAX_PER_HOUR    optional, default 10: site reports accepted per hour, for everyone together
+//   MAX_PER_DAY     optional, default 50: site reports accepted per day, for everyone together
 
+const MARKER = 'Submitted anonymously through the site';
 const TYPES = {
   error: 'Mistake on the site',
   data: 'Missing number or country',
@@ -55,9 +58,14 @@ export default {
     if (message.length < 15) return reply(400, { error: 'Message too short' });
     if (link && !/^https?:\/\/\S+$/.test(link)) return reply(400, { error: 'Invalid link' });
 
+    // Flood protection: cap how many site reports reach GitHub per hour and per day,
+    // counted from GitHub itself, so nothing about anyone is stored here.
+    const caps = await overCap(env);
+    if (caps) return reply(429, { error: 'Too many reports right now. Try again later.' });
+
     const title = `[${TYPES[type]}] ${page || firstWords(message, 60)}`.slice(0, 120);
     const body = [
-      '> Submitted anonymously through the site\'s report form. Not yet reviewed.',
+      `> ${MARKER}'s report form. Not yet reviewed.`,
       '',
       `**Type:** ${TYPES[type]}`,
       page ? `**Page or country:** ${page}` : null,
@@ -88,6 +96,34 @@ export default {
     return reply(201, { ok: true, url: issue.html_url });
   },
 };
+
+// True when the hourly or daily cap of site reports is reached. If GitHub's search
+// can't be reached, reports are still accepted (the form shouldn't break because of it).
+async function overCap(env) {
+  const perHour = Number(env.MAX_PER_HOUR) || 10;
+  const perDay = Number(env.MAX_PER_DAY) || 50;
+  const now = Date.now();
+  const dayAgo = new Date(now - 24 * 3600 * 1000).toISOString().slice(0, 19) + 'Z';
+  const hourAgo = now - 3600 * 1000;
+  const q = `repo:${env.GITHUB_REPO} is:issue in:body "${MARKER}" created:>=${dayAgo}`;
+  try {
+    const res = await fetch(`https://api.github.com/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=100`, {
+      headers: {
+        'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'powercheck-report-relay',
+      },
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    const lastDay = data.total_count ?? 0;
+    const lastHour = (data.items ?? []).filter((i) => Date.parse(i.created_at) >= hourAgo).length;
+    return lastHour >= perHour || lastDay >= perDay;
+  } catch {
+    return false;
+  }
+}
 
 // Trim, cut to length, remove things that could identify the reporter or ping people.
 function clean(v, max) {

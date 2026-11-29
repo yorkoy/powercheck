@@ -8,6 +8,7 @@ The site's **Report or suggest** form lets anyone send a report without a GitHub
 - IP addresses are never stored or posted. They're used only for the optional rate limit.
 - `@mentions` are neutralised, so a report can't ping GitHub users.
 - A hidden "honeypot" field quietly drops most spam bots.
+- **Flood protection:** at most 10 site reports per hour and 50 per day reach GitHub, for everyone together. The relay counts them by asking GitHub, so it stores nothing itself. Change the caps with the optional `MAX_PER_HOUR` and `MAX_PER_DAY` variables.
 
 ## Setting it up (about 15 minutes, once)
 
@@ -41,4 +42,5 @@ If you prefer the command line: `cd worker`, edit `wrangler.toml`, then `npx wra
 Reports are public as soon as they're posted. Maintainers should:
 - Edit out anything personal that got through, or delete the issue if needed.
 - Close reports that accuse named people, with a pointer to the site's guidance on official channels.
-- Lock or delete spam. If spam becomes a problem, turn on the rate limit, or add Cloudflare Turnstile to the form.
+- Lock or delete spam. If spam becomes a problem, lower the caps, or add Cloudflare Turnstile to the form.
+- Emergency stop: delete the `GITHUB_TOKEN` secret in Cloudflare. The form then stops posting until you add it back.
