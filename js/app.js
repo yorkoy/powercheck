@@ -9,6 +9,17 @@ import { LANGS, initI18n, setLang, getLang, t, tm, L, num, countryName, collator
 
 const main = document.getElementById('main');
 
+// Clickjacking protection: GitHub Pages can't send the header that forbids framing,
+// so refuse to run inside another site's frame and offer a direct link instead.
+if (window.top !== window.self) {
+  document.body.textContent = '';
+  const a = document.createElement('a');
+  a.href = location.href; a.target = '_top'; a.rel = 'noopener';
+  a.textContent = 'Open PowerCheck directly';
+  document.body.append(a);
+  throw new Error('PowerCheck refuses to run inside a frame');
+}
+
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^https:\/\//.test(u || '') ? esc(u) : '#');

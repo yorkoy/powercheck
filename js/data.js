@@ -40,7 +40,8 @@ export function loadCountryList() {
   countryList ??= getJson(`${WB_API}/country?format=json&per_page=400`).then((json) => {
     if (!Array.isArray(json?.[1])) throw new Error('Unexpected World Bank response');
     return json[1]
-      .filter((c) => c.region?.id && c.region.id !== 'NA')
+      // Keep real countries only, and only well-formed codes (defence in depth for anything built from them).
+      .filter((c) => c.region?.id && c.region.id !== 'NA' && /^[A-Z]{3}$/.test(c.id) && /^[A-Z]{3}$/.test(c.region.id))
       .map((c) => ({ iso3: c.id, iso2: c.iso2Code, name: c.name, region: { id: c.region.id, name: c.region.value.trim() } }));
   }).catch((e) => { countryList = null; throw e; });
   return countryList;
@@ -57,7 +58,7 @@ export function loadWgiLatest() {
     if (!Array.isArray(json) || !Array.isArray(json[1])) throw new Error('Unexpected World Bank response');
     const out = {};
     for (const row of json[1]) {
-      if (row.value == null || !row.countryiso3code) continue;
+      if (row.value == null || !/^[A-Z]{3}$/.test(row.countryiso3code ?? '')) continue;
       const [base, kind] = splitId(row.indicator.id);
       // Sanity check: ignore impossible values instead of showing them (WGI estimates stay within about ±2.5).
       if (kind === 'EST' && !(Math.abs(row.value) <= 3.5)) { console.warn('Ignored out-of-range WGI value', row); continue; }

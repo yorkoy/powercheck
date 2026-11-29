@@ -92,17 +92,26 @@ export default {
     // If the labels can't be applied (for example, they don't exist yet), file it without them.
     if (res.status === 422 || res.status === 403) res = await createIssue(null);
     if (!res.ok) return reply(502, { error: 'Could not file the report right now' });
+    recent.push(Date.now());
     const issue = await res.json();
     return reply(201, { ok: true, url: issue.html_url });
   },
 };
 
+// Reports accepted by this running copy of the relay in the last hour (timestamps only,
+// nothing about the sender). GitHub's search takes a little while to see new issues, so
+// this stops a fast burst from slipping past the cap before search catches up.
+const recent = [];
+
 // True when the hourly or daily cap of site reports is reached. If GitHub's search
-// can't be reached, reports are still accepted (the form shouldn't break because of it).
+// fails (including when someone floods it to hit GitHub's rate limit), the relay
+// refuses rather than accepting unchecked: reports aren't urgent, floods are harmful.
 async function overCap(env) {
   const perHour = Number(env.MAX_PER_HOUR) || 10;
   const perDay = Number(env.MAX_PER_DAY) || 50;
   const now = Date.now();
+  while (recent.length && recent[0] < now - 3600 * 1000) recent.shift();
+  if (recent.length >= perHour) return true;
   const dayAgo = new Date(now - 24 * 3600 * 1000).toISOString().slice(0, 19) + 'Z';
   const hourAgo = now - 3600 * 1000;
   const q = `repo:${env.GITHUB_REPO} is:issue in:body "${MARKER}" created:>=${dayAgo}`;
@@ -115,13 +124,13 @@ async function overCap(env) {
         'User-Agent': 'powercheck-report-relay',
       },
     });
-    if (!res.ok) return false;
+    if (!res.ok) return true;
     const data = await res.json();
     const lastDay = data.total_count ?? 0;
     const lastHour = (data.items ?? []).filter((i) => Date.parse(i.created_at) >= hourAgo).length;
-    return lastHour >= perHour || lastDay >= perDay;
+    return Math.max(lastHour, recent.length) >= perHour || lastDay >= perDay;
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -133,6 +142,8 @@ function clean(v, max) {
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email removed]')
     .replace(/(?:\+?\d[\d\s().-]{7,}\d)/g, (m) => (m.replace(/\D/g, '').length >= 8 ? '[number removed]' : m))
     .replace(/@(?=\w)/g, '@​')
+    // Stop "#123" or "owner/repo#123" from linking to (and leaving notices on) other issues.
+    .replace(/#(?=\d)/g, '#​')
     .trim()
     .slice(0, max);
 }
