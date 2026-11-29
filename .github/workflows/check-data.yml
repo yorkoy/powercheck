@@ -1,0 +1,26 @@
+name: Check data
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'   # every Monday at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate data files
+        run: node tools/check-data.mjs
+      - name: Check the World Bank API still answers
+        run: |
+          curl -sf "https://api.worldbank.org/v2/country/MAR/indicator/GOV_WGI_CC.EST?format=json&mrnev=1" | grep -q '"value"'

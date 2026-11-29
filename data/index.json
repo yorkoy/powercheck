@@ -1,0 +1,10 @@
+{
+  "note": "List of data files. Add new snapshot, local or locale files here so the site and the checks can find them.",
+  "sources": "data/sources.json",
+  "countries": "data/countries.json",
+  "positions": "data/positions.json",
+  "safeReporting": "data/safe-reporting.json",
+  "snapshots": ["data/snapshots/cpi-2025.json", "data/snapshots/rsf-2026.json"],
+  "local": ["data/local/MAR.json"],
+  "locales": ["locales/en.json", "locales/fr.json", "locales/ar.json"]
+}

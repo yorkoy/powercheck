@@ -1,0 +1,25 @@
+name: Report an error
+description: A number doesn't match its source, a link is broken, or something is wrong.
+labels: [data-error]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: "Morocco country page"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong?
+      description: What the site shows, and what the source says instead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the source that shows the correct information
+      placeholder: "https://..."
+    validations:
+      required: true

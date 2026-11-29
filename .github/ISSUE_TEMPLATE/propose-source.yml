@@ -1,0 +1,50 @@
+name: Propose a source
+description: Suggest a trusted dataset to add to the site.
+labels: [new-source]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Source name and publisher
+      placeholder: "Global Corruption Barometer, Transparency International"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the data and its methodology
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: measures
+    attributes:
+      label: What does it measure, and how does it fit the site's idea?
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License or terms of use
+      description: Sources that forbid modification can only be shown as published, not used in the score.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Source rules
+      options:
+        - label: Its methodology is public
+          required: true
+        - label: It covers many countries with the same method
+          required: true
+        - label: It's updated regularly
+          required: true
+        - label: It's run by an independent organization, not a government or party measuring itself
+          required: true
+        - label: I have no conflict of interest with this source, or I've described it below
+          required: true
+  - type: textarea
+    id: conflict
+    attributes:
+      label: Conflicts of interest (if any)

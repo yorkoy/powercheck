@@ -1,0 +1,12 @@
+# Personal or machine-specific files that must never be published
+.claude/settings.local.json
+*.local.json
+.env
+.env.*
+.wrangler/
+node_modules/
+
+# Operating system files (can contain folder names and other details)
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,80 @@
+{
+  "sources": [
+    {
+      "id": "wgi",
+      "name": "Worldwide Governance Indicators",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "dataUrl": "https://api.worldbank.org/v2/",
+      "license": "CC BY 4.0",
+      "use": "score",
+      "loaded": "live",
+      "coverage": "all",
+      "measures": {
+        "en": "Expert and survey-based estimates of governance, including control of corruption, rule of law, and voice and accountability. About 200 countries, yearly.",
+        "fr": "Estimations de la gouvernance fondées sur des experts et des enquêtes : maîtrise de la corruption, État de droit, voix et responsabilité. Environ 200 pays, chaque année.",
+        "ar": "تقديرات للحكامة مبنية على آراء الخبراء والاستطلاعات، تشمل مكافحة الفساد وسيادة القانون والتعبير والمساءلة. حوالي 200 دولة، سنوياً."
+      }
+    },
+    {
+      "id": "vdem",
+      "name": "V-Dem corruption indices",
+      "publisher": "Varieties of Democracy (V-Dem) Institute, University of Gothenburg",
+      "url": "https://v-dem.net/data/the-v-dem-dataset/",
+      "dataUrl": "https://ourworldindata.org/grapher/political-corruption-index",
+      "license": "CC BY-SA 4.0",
+      "use": "score",
+      "loaded": "live",
+      "coverage": "all",
+      "citation": "Coppedge et al. 2026. V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project. https://doi.org/10.23696/vdemds26",
+      "measures": {
+        "en": "Expert estimates of bribery and theft in the executive, parliament, courts and public sector, 0 (clean) to 1 (highly corrupt). About 175 countries, yearly. Loaded live through Our World in Data, which republishes V-Dem unchanged.",
+        "fr": "Estimations d'experts sur les pots-de-vin et détournements dans l'exécutif, le parlement, les tribunaux et le secteur public, de 0 (intègre) à 1 (très corrompu). Environ 175 pays, chaque année. Chargé en direct via Our World in Data, qui republie V-Dem sans modification.",
+        "ar": "تقديرات خبراء حول الرشوة والاختلاس في السلطة التنفيذية والبرلمان والمحاكم والقطاع العام، من 0 (نزيه) إلى 1 (فاسد جداً). حوالي 175 دولة، سنوياً. يُحمَّل مباشرة عبر موقع Our World in Data الذي يعيد نشر بيانات V-Dem دون تعديل."
+      },
+      "shareAlike": {
+        "en": "Because V-Dem is shared under CC BY-SA 4.0, the site's combined scores are shared under the same license.",
+        "fr": "V-Dem étant publié sous CC BY-SA 4.0, les scores combinés du site sont partagés sous la même licence.",
+        "ar": "بما أن بيانات V-Dem منشورة بترخيص CC BY-SA 4.0، فإن المؤشرات المركّبة للموقع تُنشر بالترخيص نفسه."
+      }
+    },
+    {
+      "id": "cpi",
+      "name": "Corruption Perceptions Index",
+      "publisher": "Transparency International",
+      "url": "https://www.transparency.org/en/cpi/2025",
+      "license": "CC BY-ND 4.0 (no derivatives)",
+      "use": "display-only",
+      "loaded": "snapshot",
+      "measures": {
+        "en": "Perceived public-sector corruption, 0 (highly corrupt) to 100 (very clean). 182 countries and territories.",
+        "fr": "Corruption perçue dans le secteur public, de 0 (très corrompu) à 100 (très intègre). 182 pays et territoires.",
+        "ar": "الفساد المُدرَك في القطاع العام، من 0 (فاسد جداً) إلى 100 (نزيه جداً). 182 دولة وإقليماً."
+      },
+      "whyDisplayOnly": {
+        "en": "The license forbids modified or derived versions, so this score is shown exactly as published and is not part of the site's own calculation.",
+        "fr": "La licence interdit les versions modifiées ou dérivées : ce score est donc affiché tel que publié et n'entre pas dans le calcul du site.",
+        "ar": "الترخيص يمنع النسخ المعدّلة أو المشتقة، لذلك يُعرض هذا المؤشر كما نُشر تماماً ولا يدخل في حساب الموقع."
+      }
+    },
+    {
+      "id": "rsf",
+      "name": "World Press Freedom Index",
+      "publisher": "Reporters Without Borders (RSF)",
+      "url": "https://rsf.org/en/index",
+      "license": "Creative Commons Attribution, no derivatives, no commercial use (per RSF methodology page)",
+      "use": "display-only",
+      "loaded": "snapshot",
+      "measures": {
+        "en": "Press freedom, 0 to 100 (higher is freer), with political, economic, legal, social and security indicators. 180 countries.",
+        "fr": "Liberté de la presse, de 0 à 100 (plus c'est haut, plus c'est libre), avec des indicateurs politique, économique, législatif, social et sécuritaire. 180 pays.",
+        "ar": "حرية الصحافة، من 0 إلى 100 (كلما ارتفع كانت أكثر حرية)، مع مؤشرات سياسية واقتصادية وقانونية واجتماعية وأمنية. 180 دولة."
+      },
+      "whyDisplayOnly": {
+        "en": "RSF does not allow its content to be modified or adapted, so this score is shown exactly as published and is not part of the site's own calculation.",
+        "fr": "RSF n'autorise pas la modification ou l'adaptation de son contenu : ce score est donc affiché tel que publié et n'entre pas dans le calcul du site.",
+        "ar": "لا تسمح منظمة مراسلون بلا حدود بتعديل محتواها أو تكييفه، لذلك يُعرض هذا المؤشر كما نُشر تماماً ولا يدخل في حساب الموقع."
+      }
+    }
+  ]
+}

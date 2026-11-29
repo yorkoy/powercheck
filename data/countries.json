@@ -1,0 +1,50 @@
+{
+  "note": "Extra details for some countries. All countries come from the World Bank's list; this file only adds context. 'system' never changes the score.",
+  "countries": [
+    {
+      "iso3": "MAR",
+      "system": {
+        "type": { "en": "Constitutional monarchy", "fr": "Monarchie constitutionnelle", "ar": "ملكية دستورية" },
+        "headOfState": { "en": "King", "fr": "Roi", "ar": "الملك" },
+        "executivePower": { "en": "The king keeps major executive powers alongside an elected government", "fr": "Le roi conserve d'importants pouvoirs exécutifs aux côtés d'un gouvernement élu", "ar": "يحتفظ الملك بصلاحيات تنفيذية واسعة إلى جانب حكومة منتخبة" },
+        "verified": false, "source": "https://www.constituteproject.org/"
+      }
+    },
+    {
+      "iso3": "DNK",
+      "system": {
+        "type": { "en": "Constitutional monarchy, parliamentary", "fr": "Monarchie constitutionnelle parlementaire", "ar": "ملكية دستورية برلمانية" },
+        "headOfState": { "en": "King", "fr": "Roi", "ar": "الملك" },
+        "executivePower": { "en": "Ceremonial monarch; executive power held by the prime minister and cabinet", "fr": "Monarque au rôle protocolaire ; le pouvoir exécutif appartient au Premier ministre et au gouvernement", "ar": "دور الملك شرفي؛ السلطة التنفيذية بيد رئيس الوزراء والحكومة" },
+        "verified": false, "source": "https://www.constituteproject.org/"
+      }
+    },
+    {
+      "iso3": "NGA",
+      "system": {
+        "type": { "en": "Federal presidential republic", "fr": "République fédérale présidentielle", "ar": "جمهورية رئاسية اتحادية" },
+        "headOfState": { "en": "President", "fr": "Président", "ar": "الرئيس" },
+        "executivePower": { "en": "The president is head of state and head of government", "fr": "Le président est chef de l'État et chef du gouvernement", "ar": "الرئيس هو رئيس الدولة ورئيس الحكومة" },
+        "verified": false, "source": "https://www.constituteproject.org/"
+      }
+    },
+    {
+      "iso3": "BRA",
+      "system": {
+        "type": { "en": "Federal presidential republic", "fr": "République fédérale présidentielle", "ar": "جمهورية رئاسية اتحادية" },
+        "headOfState": { "en": "President", "fr": "Président", "ar": "الرئيس" },
+        "executivePower": { "en": "The president is head of state and head of government", "fr": "Le président est chef de l'État et chef du gouvernement", "ar": "الرئيس هو رئيس الدولة ورئيس الحكومة" },
+        "verified": false, "source": "https://www.constituteproject.org/"
+      }
+    },
+    {
+      "iso3": "IDN",
+      "system": {
+        "type": { "en": "Presidential republic", "fr": "République présidentielle", "ar": "جمهورية رئاسية" },
+        "headOfState": { "en": "President", "fr": "Président", "ar": "الرئيس" },
+        "executivePower": { "en": "The president is head of state and head of government", "fr": "Le président est chef de l'État et chef du gouvernement", "ar": "الرئيس هو رئيس الدولة ورئيس الحكومة" },
+        "verified": false, "source": "https://www.constituteproject.org/"
+      }
+    }
+  ]
+}

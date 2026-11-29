@@ -1,0 +1,14 @@
+{
+  "note": "Worldwide resources for people who want to report a corruption case safely. Every link must be checked before it's added (verified: true).",
+  "worldwide": [
+    { "name": { "en": "Transparency International: report corruption in your country", "fr": "Transparency International : signaler la corruption dans votre pays", "ar": "منظمة الشفافية الدولية: التبليغ عن الفساد في بلدك" },
+      "role": { "en": "Many countries have a free, confidential legal advice centre (ALAC) run by Transparency International's national chapter. Pick your country on the page.", "fr": "De nombreux pays disposent d'un centre d'assistance juridique gratuit et confidentiel (ALAC) géré par la section nationale de Transparency International. Choisissez votre pays sur la page.", "ar": "في كثير من الدول مركز للدعم القانوني مجاني وسري (ALAC) يديره الفرع الوطني لمنظمة الشفافية الدولية. اختر بلدك في الصفحة." },
+      "url": "https://www.transparency.org/en/report-corruption", "verified": true },
+    { "name": { "en": "ICIJ: leak to investigative journalists", "fr": "ICIJ : transmettre des documents à des journalistes d'investigation", "ar": "الاتحاد الدولي للصحفيين الاستقصائيين: إرسال وثائق إلى صحفيين استقصائيين" },
+      "role": { "en": "The International Consortium of Investigative Journalists explains how to send them documents securely.", "fr": "Le Consortium international des journalistes d'investigation explique comment leur envoyer des documents de façon sécurisée.", "ar": "يشرح الاتحاد الدولي للصحفيين الاستقصائيين كيفية إرسال الوثائق إليهم بشكل آمن." },
+      "url": "https://www.icij.org/leak/", "verified": true },
+    { "name": { "en": "Surveillance Self-Defense (EFF)", "fr": "Surveillance Self-Defense (EFF)", "ar": "الدفاع الذاتي ضد المراقبة (EFF)" },
+      "role": { "en": "Free guides on protecting yourself and your devices before you contact anyone.", "fr": "Guides gratuits pour vous protéger, vous et vos appareils, avant de contacter qui que ce soit.", "ar": "أدلة مجانية لحماية نفسك وأجهزتك قبل التواصل مع أي جهة." },
+      "url": "https://ssd.eff.org/", "verified": true }
+  ]
+}

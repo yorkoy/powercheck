@@ -1,0 +1,53 @@
+{
+  "iso3": "MAR",
+  "note": "Local details are information only and never change the country score.",
+  "accountability": [
+    { "name": { "en": "Court of Accounts (Cour des comptes) and its regional courts", "fr": "Cour des comptes et cours régionales des comptes", "ar": "المجلس الأعلى للحسابات والمجالس الجهوية للحسابات" },
+      "role": { "en": "Audits how ministries, regions and communes manage public money, and publishes reports", "fr": "Contrôle la gestion de l'argent public par les ministères, les régions et les communes, et publie des rapports", "ar": "يراقب تدبير الوزارات والجهات والجماعات للمال العام وينشر تقارير" },
+      "url": "https://www.courdescomptes.ma/", "verified": true },
+    { "name": { "en": "National Authority for Probity, Prevention and Fight against Corruption (INPPLC)", "fr": "Instance nationale de la probité, de la prévention et de la lutte contre la corruption (INPPLC)", "ar": "الهيئة الوطنية للنزاهة والوقاية من الرشوة ومحاربتها" },
+      "role": { "en": "National anti-corruption authority", "fr": "Autorité nationale de lutte contre la corruption", "ar": "الهيئة الوطنية لمكافحة الفساد" },
+      "url": "https://inpplc.ma/", "verified": true },
+    { "name": { "en": "National complaints portal (Chikaya)", "fr": "Portail national des réclamations (Chikaya)", "ar": "البوابة الوطنية للشكايات (شكاية)" },
+      "role": { "en": "Lets citizens file complaints about public administrations", "fr": "Permet aux citoyens de déposer des réclamations contre les administrations publiques", "ar": "تمكّن المواطنين من تقديم شكايات بخصوص الإدارات العمومية" },
+      "url": "https://www.chikaya.ma/", "verified": true },
+    { "name": { "en": "Law 31-13 on the right of access to information", "fr": "Loi 31-13 relative au droit d'accès à l'information", "ar": "القانون 31.13 المتعلق بالحق في الحصول على المعلومات" },
+      "role": { "en": "Lets anyone request information held by public bodies", "fr": "Permet à chacun de demander des informations détenues par les organismes publics", "ar": "يتيح لأي شخص طلب المعلومات التي تحوزها الهيئات العمومية" },
+      "url": "https://www.sgg.gov.ma/", "verified": false }
+  ],
+  "reportChannels": [
+    { "name": { "en": "Transparency Maroc: Advocacy and Legal Advice Centres (ALAC), Rabat and Nador", "fr": "Transparency Maroc : centres d'assistance juridique anticorruption (ALAC), Rabat et Nador", "ar": "ترانسبرنسي المغرب: مراكز الدعم القانوني لمكافحة الرشوة (ALAC)، الرباط والناظور" },
+      "role": { "en": "Free and confidential legal advice for witnesses and victims of corruption. Independent from the government.", "fr": "Conseils juridiques gratuits et confidentiels pour les témoins et victimes de corruption. Indépendant du gouvernement.", "ar": "استشارة قانونية مجانية وسرية لشهود الفساد وضحاياه. مستقلة عن الحكومة." },
+      "url": "https://www.transparency.org/en/report-corruption/morocco", "verified": true },
+    { "name": { "en": "National Authority for Probity (INPPLC)", "fr": "Instance nationale de la probité (INPPLC)", "ar": "الهيئة الوطنية للنزاهة والوقاية من الرشوة ومحاربتها" },
+      "role": { "en": "The official national anti-corruption authority.", "fr": "L'autorité nationale officielle de lutte contre la corruption.", "ar": "الهيئة الوطنية الرسمية لمكافحة الفساد." },
+      "url": "https://inpplc.ma/", "verified": true }
+  ],
+  "communes": [
+    {
+      "id": "casablanca",
+      "name": { "en": "Casablanca", "fr": "Casablanca", "ar": "الدار البيضاء" },
+      "region": { "en": "Casablanca-Settat", "fr": "Casablanca-Settat", "ar": "الدار البيضاء-سطات" },
+      "context": [
+        { "label": { "en": "Population (2024 census)", "fr": "Population (recensement 2024)", "ar": "عدد السكان (إحصاء 2024)" },
+          "value": "≈ 3,240,000",
+          "source": { "en": "High Commission for Planning (HCP), legal population tables, Casablanca-Settat", "fr": "Haut-Commissariat au Plan (HCP), population légale, Casablanca-Settat", "ar": "المندوبية السامية للتخطيط، السكان القانونيون، جهة الدار البيضاء-سطات" },
+          "url": "https://www.hcp.ma/reg-casablanca/%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D9%84%D9%84%D8%B3%D9%83%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D8%B3%D9%83%D9%86%D9%89-2024_a126.html", "verified": false }
+      ],
+      "auditBody": { "name": { "en": "Regional Court of Accounts, Casablanca-Settat", "fr": "Cour régionale des comptes de Casablanca-Settat", "ar": "المجلس الجهوي للحسابات للدار البيضاء-سطات" }, "url": "https://www.courdescomptes.ma/" },
+      "officialFindings": [],
+      "places": [
+        {
+          "type": { "en": "School (public or private)", "fr": "École (publique ou privée)", "ar": "مدرسة (عمومية أو خصوصية)" },
+          "powerChain": [
+            { "en": "School management", "fr": "Direction de l'école", "ar": "إدارة المدرسة" },
+            { "en": "Prefectural education directorate (Casablanca has one per prefecture)", "fr": "Direction préfectorale de l'éducation (Casablanca en compte une par préfecture)", "ar": "المديرية الإقليمية للتربية الوطنية (لكل عمالة بالدار البيضاء مديريتها)" },
+            { "en": "Regional Academy of Education and Training (AREF), Casablanca-Settat", "fr": "Académie régionale d'éducation et de formation (AREF) de Casablanca-Settat", "ar": "الأكاديمية الجهوية للتربية والتكوين للدار البيضاء-سطات" },
+            { "en": "Ministry of National Education", "fr": "Ministère de l'Éducation nationale", "ar": "وزارة التربية الوطنية" }
+          ],
+          "verified": false
+        }
+      ]
+    }
+  ]
+}
