@@ -1,0 +1,8 @@
+# Changes to these paths need a maintainer's review before merging
+# (enforced once "Require review from Code Owners" is on in the branch rules).
+*                 @yorkoy
+/data/            @yorkoy
+/js/              @yorkoy
+/index.html       @yorkoy
+/worker/          @yorkoy
+/.github/         @yorkoy

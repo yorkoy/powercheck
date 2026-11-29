@@ -8,6 +8,7 @@ node_modules/
 
 # Private drafts (outreach messages and notes), never published
 outreach/
+private/
 
 # Operating system files (can contain folder names and other details)
 Thumbs.db

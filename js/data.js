@@ -59,6 +59,9 @@ export function loadWgiLatest() {
     for (const row of json[1]) {
       if (row.value == null || !row.countryiso3code) continue;
       const [base, kind] = splitId(row.indicator.id);
+      // Sanity check: ignore impossible values instead of showing them (WGI estimates stay within about ±2.5).
+      if (kind === 'EST' && !(Math.abs(row.value) <= 3.5)) { console.warn('Ignored out-of-range WGI value', row); continue; }
+      if (kind === 'SE' && !(row.value >= 0 && row.value <= 1)) { console.warn('Ignored out-of-range WGI error', row); continue; }
       const c = (out[row.countryiso3code] ??= {});
       const d = (c[base] ??= {});
       if (kind === 'EST') { d.est = row.value; d.year = Number(row.date); }
@@ -97,6 +100,8 @@ export function loadVdemLatest() {
         const iso = OWID_ALIASES[r[iCode]] ?? r[iCode];
         const v = Number(r[iVal]);
         if (!/^[A-Z]{3}$/.test(iso) || r[iVal] === '' || Number.isNaN(v)) continue;
+        // Sanity check: V-Dem indices run from 0 to 1; ignore anything else.
+        if (v < 0 || v > 1) { console.warn('Ignored out-of-range V-Dem value', slug, r); continue; }
         const c = (data[iso] ??= {});
         c[key] = v;
         c.year = Number(r[iYear]);
