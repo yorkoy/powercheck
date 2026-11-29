@@ -135,3 +135,20 @@ ul.sources li { padding: 2px 0; }
 .agree-agree { background: var(--good-bg); color: var(--good); }
 .agree-partly { background: var(--mid-bg); color: var(--mid); }
 .agree-disagree { background: var(--bad-bg); color: var(--bad); }
+
+/* Mobile menu and page shortcuts */
+.menu-toggle { display: none; }
+@media (max-width: 720px) {
+  .header-row { gap: 10px; }
+  .menu-toggle { display: inline-block; padding: 6px 12px; font-size: .9rem; margin-inline-start: auto; }
+  nav#main-nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; order: 3; }
+  nav#main-nav.open { display: flex; }
+  nav#main-nav a { padding: 10px 2px; border-top: 1px solid var(--line); }
+  .lang { order: 2; }
+  .lang button { padding: 3px 8px; font-size: .8rem; }
+  h1 { font-size: 1.6rem; }
+  .lead { font-size: 1.05rem; }
+}
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: .75rem 0 0; }
+.chip { font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+.plain { font-weight: 600; }

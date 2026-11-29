@@ -21,9 +21,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 20
+          node-version: 24
       - name: Validate data files
         run: node tools/check-data.mjs
+      - name: Run tests (formula, data checks, search, relay)
+        run: node tests/run.mjs
       - name: Check the World Bank API still answers
         run: |
           curl -sf "https://api.worldbank.org/v2/country/MAR/indicator/GOV_WGI_CC.EST?format=json&mrnev=1" | grep -q '"value"'

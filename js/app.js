@@ -1,9 +1,10 @@
 import { loadRepoData, loadAllLocales, loadCountryList, loadWgiLatest, loadWgiTrend, wgiCheckUrl, loadVdemLatest, vdemChartUrl, VDEM_INDICATORS } from './data.js';
-import { FACTORS, LEVELS, AGREEMENT, scoreCountry, uncheckedPower, powerLevel, toRisk, branchCorruption } from './score.js';
+import { FACTORS, LEVELS, AGREEMENT, METHOD_VERSION, scoreCountry, uncheckedPower, powerLevel, toRisk, branchCorruption } from './score.js';
 
 // V-Dem is optional at runtime: if it can't be reached, scores fall back to World Bank data alone and the page says so.
 const loadVdemSafe = () => loadVdemLatest().catch((e) => { console.warn('V-Dem unavailable', e); return null; });
 import { validateAll } from './validate.js';
+import { countryNames, searchCountries, normalizeText } from './search.js';
 import { REPO_URL, REPORT_ENDPOINT, SITE_NAME } from './config.js';
 import { LANGS, initI18n, setLang, getLang, t, tm, L, num, countryName, collator, translationReviewed } from './i18n.js';
 
@@ -45,6 +46,17 @@ function renderChrome(route) {
   banner.hidden = translationReviewed();
   if (!banner.hidden) banner.innerHTML = tm('translation.needsReview', { link: `<a href="${esc(reportHref({ type: 'translation' }))}">${esc(t('translation.suggest'))}</a>` });
 }
+
+// Mobile menu: the navigation folds behind a button on small screens.
+const menuBtn = document.getElementById('menu-toggle'), navEl = document.getElementById('main-nav');
+menuBtn.addEventListener('click', () => {
+  const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+  menuBtn.setAttribute('aria-expanded', String(open));
+  navEl.classList.toggle('open', open);
+});
+navEl.addEventListener('click', (e) => {
+  if (e.target.closest('a')) { menuBtn.setAttribute('aria-expanded', 'false'); navEl.classList.remove('open'); }
+});
 
 document.getElementById('lang').addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-lang]');
@@ -109,7 +121,7 @@ async function viewHome(repo) {
   const named = countries.map((c) => ({ ...c, label: countryName(c) })).sort((a, b) => coll.compare(a.label, b.label));
   const regions = [...new Set(named.map((c) => c.region.id))].sort((a, b) => coll.compare(t(`region.${a}`), t(`region.${b}`)));
   const localIso = new Set(repo.local.map((l) => l.iso3));
-  const norm = (s) => s.toLocaleLowerCase(getLang()).normalize('NFD').replace(/[̀-ͯ]/g, '');
+  for (const c of named) c.names = countryNames(c);
 
   document.getElementById('list').innerHTML = `
     <p class="muted small">${esc(t('home.count', { n: named.length }))}</p>
@@ -117,29 +129,35 @@ async function viewHome(repo) {
       <section class="region" data-region="${esc(r)}">
         <h2>${esc(t(`region.${r}`))}</h2>
         <ul class="country-list">${named.filter((c) => c.region.id === r).map((c) => `
-          <li data-name="${esc(norm(c.label + ' ' + c.name))}">
+          <li data-iso="${esc(c.iso3)}">
             <a href="#/country/${esc(c.iso3)}"><span>${esc(c.label)}${localIso.has(c.iso3) ? ` <span class="tag">${esc(t('home.localTag'))}</span>` : ''}</span>
             <span class="row-end"><span class="muted small" data-risk="${esc(c.iso3)}"></span><span class="badge tone-unknown" data-level="${esc(c.iso3)}">…</span></span></a>
           </li>`).join('')}</ul>
       </section>`).join('')}`;
 
   const q = document.getElementById('q'), msg = document.getElementById('search-msg');
+  const byIso = new Map(named.map((c) => [c.iso3, c]));
   const filter = () => {
     msg.textContent = '';
-    const v = norm(q.value.trim());
-    document.querySelectorAll('.country-list li').forEach((li) => { li.hidden = !li.dataset.name.includes(v); });
+    const raw = q.value.trim();
+    const hits = raw ? searchCountries(raw, named) : named;
+    // Show exact (substring) matches if any; otherwise the closest typo matches.
+    const best = hits.length && hits[0].score === 0 ? hits.filter((h) => h.score === 0) : hits;
+    const keep = new Set(best.map((h) => h.iso3));
+    document.querySelectorAll('.country-list li').forEach((li) => { li.hidden = !keep.has(li.dataset.iso); });
     document.querySelectorAll('.region').forEach((s) => { s.hidden = !s.querySelector('li:not([hidden])'); });
+    if (raw && best.length && best[0].score > 0) msg.textContent = t('home.didYouMean', { names: best.slice(0, 3).map((h) => byIso.get(h.iso3).label).join(' · ') });
+    return best;
   };
   q.addEventListener('input', filter);
   document.getElementById('search').addEventListener('submit', (e) => {
     e.preventDefault();
-    const v = norm(q.value.trim());
-    if (!v) { msg.textContent = t('home.typeFirst'); return; }
-    const hits = named.filter((c) => norm(c.label + ' ' + c.name).includes(v));
-    const exact = named.find((c) => norm(c.label) === v || norm(c.name) === v);
-    if (exact || hits.length === 1) location.hash = `#/country/${(exact || hits[0]).iso3}`;
-    else if (!hits.length) msg.textContent = t('home.noMatch', { q: q.value.trim() });
-    else filter();
+    const raw = q.value.trim();
+    if (!raw) { msg.textContent = t('home.typeFirst'); return; }
+    const best = filter();
+    const exact = best.find((c) => c.names.includes(normalizeText(raw)));
+    if (exact || best.length === 1) location.hash = `#/country/${(exact || best[0]).iso3}`;
+    else if (!best.length) msg.textContent = t('home.noMatch', { q: raw });
   });
 
   try {
@@ -182,13 +200,28 @@ async function viewCountry(repo, iso3) {
   const agreeNote = s.factors[0].agreement ? `<p class="small agree agree-${s.factors[0].agreement}" style="margin:.75rem 0 0">${esc(t(`agree.${s.factors[0].agreement}`))}</p>` : '';
   const vdemNote = !vd ? `<p class="small muted" style="margin:.5rem 0 0">${esc(t('country.vdemDown'))}</p>` : (!vdemCountry ? `<p class="small muted" style="margin:.5rem 0 0">${esc(t('country.vdemNone'))}</p>` : '');
 
+  // Plain-language comparison with all other countries, using the same formula.
+  let plain = '';
+  if (s.overall != null) {
+    const all = (await loadCountryList()).map((c) => scoreCountry(latest.data[c.iso3], vd?.data[c.iso3]).overall).filter((x) => x != null);
+    const pct = Math.round((all.filter((x) => x < s.overall).length / all.length) * 100);
+    plain = `<p class="plain" style="margin:.75rem 0 0">${esc(t(s.overall >= 50 ? 'country.plainAbove' : 'country.plainBelow', { name, pct }))}</p>`;
+  }
+
+  // Shortcuts to each section of this long page (buttons, so they don't disturb the page address).
+  const toc = [['trend', 'country.trendTitle'], ['other', 'toc.other'], ['power', 'toc.power'], [local ? 'local' : null, 'local.title'], ['limits', 'country.limitsTitle']]
+    .filter(([id]) => id)
+    .map(([id, key]) => `<button type="button" class="chip" data-jump="${id}">${esc(t(key))}</button>`).join('');
+
   document.getElementById('score').innerHTML = `
+    <nav class="toc" aria-label="${esc(t('toc.label'))}">${toc}</nav>
     <div class="hero">
       <div class="card">
         <div class="muted small">${esc(t('country.risk'))}</div>
         <div class="big-level" style="color:var(--${s.level.tone})">${esc(lvlName(s.level))}</div>
         <div class="big-num">${s.overall != null ? esc(t('country.outOf', { n: num(s.overall) })) : esc(t('country.notEnough'))}</div>
-        <p class="muted small" style="margin:.75rem 0 0">${esc(t('country.liveNote', { year: s.year ?? '—' }))}</p>
+        ${plain}
+        <p class="muted small" style="margin:.75rem 0 0">${esc(t('country.liveNote', { year: s.year ?? '—' }))} <a href="#/method">${esc(t('method.version', { v: METHOD_VERSION }))}</a></p>
         ${agreeNote}${vdemNote}
       </div>
       <div class="card">${s.factors.map(factorHtml(iso3)).join('')}</div>
@@ -199,20 +232,20 @@ async function viewCountry(repo, iso3) {
       ${calcHtml(s)}
     </details>
 
-    <h2>${esc(t('country.trendTitle'))}</h2>
+    <h2 data-section="trend">${esc(t('country.trendTitle'))}</h2>
     <div class="card trend" id="trend"><p class="muted small">${esc(t('common.loading'))}</p></div>
 
-    <h2>${esc(t('country.otherTitle'))}</h2>
+    <h2 data-section="other">${esc(t('country.otherTitle'))}</h2>
     <p class="muted small">${esc(t('country.otherNote'))}</p>
     ${otherScoresHtml(repo, iso3, name)}
 
-    <h2>${esc(t('power.title'))}</h2>
+    <h2 data-section="power">${esc(t('power.title'))}</h2>
     ${powerToolHtml(repo)}
 
     ${systemHtml(details)}
     ${local ? localHtml(local) : ''}
 
-    <h2>${esc(t('country.limitsTitle'))}</h2>
+    <h2 data-section="limits">${esc(t('country.limitsTitle'))}</h2>
     <ul>
       <li>${esc(t('country.limit1'))}</li>
       <li>${esc(t('country.limit2'))}</li>
@@ -222,6 +255,10 @@ async function viewCountry(repo, iso3) {
     <p>${tm('country.safeLink', { link: `<a href="#/safe?c=${esc(iso3)}">${esc(t('nav.safe'))}</a>` })}</p>`;
 
   wirePowerTool(repo, s.overall, vdemCountry, iso3);
+  main.querySelector('.toc')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-jump]');
+    if (b) main.querySelector(`[data-section="${b.dataset.jump}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   try {
     const tr = await loadWgiTrend(iso3);
     document.getElementById('trend').innerHTML = trendSvg(tr.rows) + `<p class="muted small" style="margin:.5rem 0 0">${esc(t('country.trendNote'))} ${ext(tr.url, t('common.checkData'))}</p>`;
@@ -242,15 +279,25 @@ const factorHtml = (iso3) => (f) => {
         ${f.margin != null ? `<div class="moe" style="inset-inline-start:${lo}%;width:${hi - lo}%"></div>` : ''}
         <div class="avg"></div>
       </div>
-      ${f.sources > 1 || f.vdemRisk != null ? `
-      <div class="small muted">${esc(t('factor.combined', { n: num(f.risk) }))}</div>
+      <div class="small muted">${esc(f.sources > 1 ? t('factor.combined', { n: num(f.risk) }) : t('factor.line', { n: num(f.risk), lo: num(lo), hi: num(hi) }))}</div>
       <ul class="sources small muted">
-        ${f.wgiRisk != null ? `<li><span dir="ltr">World Bank · ${esc(f.indicatorName)} ${f.year}</span>: ${num(f.wgiRisk)} · ${ext(wgiCheckUrl(iso3, f.indicator), t('common.checkYourself'))}</li>` : ''}
-        <li><span dir="ltr">V-Dem · ${esc(f.vdemName)} ${f.vdemYear}</span>: ${num(f.vdemRisk)} · ${ext(vdemChartUrl(VDEM_INDICATORS[f.vdem], iso3), t('common.checkYourself'))}</li>
-      </ul>`
-      : `<div class="small muted">${esc(t('factor.line', { n: num(f.risk), lo: num(lo), hi: num(hi) }))} · <span dir="ltr">${esc(f.indicatorName)} ${f.year}</span> · ${ext(wgiCheckUrl(iso3, f.indicator), t('common.checkYourself'))}</div>`}
+        ${f.wgiRisk != null ? sourceLine('wb', f.indicator, f.year, f.wgiRisk, wgiCheckUrl(iso3, f.indicator)) : ''}
+        ${f.vdemRisk != null ? sourceLine('vdem', `vdem.${f.vdem}`, f.vdemYear, f.vdemRisk, vdemChartUrl(VDEM_INDICATORS[f.vdem], iso3)) : ''}
+      </ul>
     </div>`;
 };
+
+// One source on its own line. <bdi> keeps English names from scrambling Arabic text.
+function sourceLine(publisher, indicatorKey, year, risk, url) {
+  return `<li><bdi>${esc(t(`pub.${publisher}`))}</bdi> · <bdi>${esc(indName(indicatorKey))}</bdi> <bdi>(${esc(String(year ?? '—'))})</bdi>: <strong>${num(risk)}</strong> · ${ext(url, t('common.checkYourself'))}</li>`;
+}
+
+// Indicator name in the visitor's language, with the official English name kept for checking.
+function indName(key) {
+  const official = { GOV_WGI_CC: 'Control of Corruption', GOV_WGI_RL: 'Rule of Law', GOV_WGI_VA: 'Voice and Accountability', 'vdem.overall': 'Political Corruption Index', 'vdem.executive': 'Executive Corruption Index', 'vdem.public': 'Public Sector Corruption Index' }[key] ?? key;
+  const local = t(`ind.${key}`);
+  return getLang() === 'en' || local === `ind.${key}` ? official : `${local} — ${official}`;
+}
 
 function levelRanges() {
   return LEVELS.map((l, i) => {
@@ -264,8 +311,8 @@ function calcHtml(s) {
   const rows = s.factors.flatMap((f) => {
     if (f.risk == null) return [`<tr><td>${name(f)}</td><td colspan="2">${esc(t('common.noData'))}</td></tr>`];
     const out = [];
-    if (f.wgiRisk != null) out.push(`<tr><td>${name(f)}<br><span class="muted small" dir="ltr">World Bank · ${esc(f.indicatorName)}</span></td><td dir="ltr">${num(f.estimate, 2)}</td><td dir="ltr">(2.5 − ${num(f.estimate, 2)}) ÷ 5 × 100 = <strong>${num(f.wgiRisk, 1)}</strong></td></tr>`);
-    if (f.vdemRisk != null) out.push(`<tr><td>${name(f)}<br><span class="muted small" dir="ltr">V-Dem · ${esc(f.vdemName)}</span></td><td dir="ltr">${num(f.vdemValue, 3)}</td><td dir="ltr">${num(f.vdemValue, 3)} × 100 = <strong>${num(f.vdemRisk, 1)}</strong></td></tr>`);
+    if (f.wgiRisk != null) out.push(`<tr><td>${name(f)}<br><span class="muted small"><bdi>${esc(t('pub.wb'))}</bdi> · <bdi>${esc(indName(f.indicator))}</bdi></span></td><td dir="ltr">${num(f.estimate, 2)}</td><td dir="ltr">(2.5 − ${num(f.estimate, 2)}) ÷ 5 × 100 = <strong>${num(f.wgiRisk, 1)}</strong></td></tr>`);
+    if (f.vdemRisk != null) out.push(`<tr><td>${name(f)}<br><span class="muted small"><bdi>${esc(t('pub.vdem'))}</bdi> · <bdi>${esc(indName(`vdem.${f.vdem}`))}</bdi></span></td><td dir="ltr">${num(f.vdemValue, 3)}</td><td dir="ltr">${num(f.vdemValue, 3)} × 100 = <strong>${num(f.vdemRisk, 1)}</strong></td></tr>`);
     if (f.sources > 1) out.push(`<tr><td>${name(f)}<br><span class="muted small">${esc(t('calc.average'))}</span></td><td></td><td dir="ltr">(${num(f.wgiRisk, 1)} + ${num(f.vdemRisk, 1)}) ÷ 2 = <strong>${num(f.risk, 1)}</strong></td></tr>`);
     return out;
   }).join('');
@@ -363,7 +410,7 @@ function localHtml(l) {
         ${p.verified ? '' : `<p class="small" style="margin:.25rem 0 0"><span class="tag warn">${esc(t('common.toConfirm'))}</span></p>`}`).join('')}
     </div>`).join('');
   return `
-    <h2>${esc(t('local.title'))}</h2>
+    <h2 data-section="local">${esc(t('local.title'))}</h2>
     <p class="muted small">${esc(t('local.note'))}</p>
     <div class="card"><h3>${esc(t('local.whoChecks'))}</h3><ul class="list-plain">${acc}</ul></div>
     ${communes}`;
@@ -394,11 +441,12 @@ function viewMethod(repo) {
   main.innerHTML = `
     <h1>${esc(t('method.title'))}</h1>
     <p class="lead">${esc(t('method.lead'))}</p>
+    <p><span class="tag">${esc(t('method.version', { v: METHOD_VERSION }))}</span> ${REPO_URL ? ext(`${REPO_URL}/blob/main/CHANGELOG.md`, t('method.changelog')) : ''}</p>
 
     <h2>${esc(t('method.whatTitle'))}</h2>
     <p>${tm('method.what1')}</p>
     <p>${esc(t('method.what2'))}</p>
-    <ul>${FACTORS.map((f) => `<li><strong>${esc(t(`factor.${f.id}.name`))}</strong>: ${esc(t(`factor.${f.id}.explains`))} <span class="muted" dir="ltr">(World Bank: ${esc(f.indicatorName)}${f.vdem ? ` + V-Dem: ${esc(f.vdemName)}` : ''})</span></li>`).join('')}</ul>
+    <ul>${FACTORS.map((f) => `<li><strong>${esc(t(`factor.${f.id}.name`))}</strong>: ${esc(t(`factor.${f.id}.explains`))} <span class="muted">(<bdi>${esc(t('pub.wb'))}: ${esc(indName(f.indicator))}</bdi>${f.vdem ? ` + <bdi>${esc(t('pub.vdem'))}: ${esc(indName(`vdem.${f.vdem}`))}</bdi>` : ''})</span></li>`).join('')}</ul>
 
     <h2>${esc(t('method.formulaTitle'))}</h2>
     <p>${esc(t('method.formulaIntro'))}</p>

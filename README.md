@@ -4,6 +4,10 @@
 
 No ads. No tracking. No accounts. No database.
 
+**🌍 Live site: https://yorkoy.github.io/powercheck/**
+
+[![PowerCheck: the Morocco page, showing a High corruption risk of 61 out of 100, a plain-language summary, and three factors with their sources](docs/screenshot.png)](https://yorkoy.github.io/powercheck/#/country/MAR)
+
 - **Every country:** all 217 countries and territories on the World Bank's list, loaded live.
 - **Three languages:** English, French and Arabic (right-to-left), switchable on every page. More can be added.
 - **Anyone can report:** a form on the site lets people report mistakes or suggest sources with no account and no technical knowledge. Reports become public GitHub issues (see [`worker/`](worker/README.md)).
@@ -23,15 +27,20 @@ The site measures that at country level, and adds local details (official audits
 
 ## How the score works
 
-The score is calculated live, in your browser, from the World Bank's Worldwide Governance Indicators (CC BY 4.0):
+The score is calculated live, in your browser, from two trusted sources whose licences allow combining them: the World Bank's [Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) (CC BY 4.0) and [V-Dem](https://v-dem.net/data/the-v-dem-dataset/)'s corruption indices (CC BY-SA 4.0, loaded through Our World in Data).
 
-| Factor | World Bank indicator |
+| Factor | Sources |
 |---|---|
-| Abuse of public power | Control of Corruption |
-| Weak checks and justice | Rule of Law |
-| Hidden power (low openness) | Voice and Accountability |
+| Abuse of public power | World Bank: Control of Corruption **+** V-Dem: Political Corruption Index (averaged) |
+| Weak checks and justice | World Bank: Rule of Law |
+| Hidden power (low openness) | World Bank: Voice and Accountability |
 
-Each estimate (about −2.5 to +2.5) becomes a risk from 0 to 100: `risk = (2.5 − estimate) ÷ 5 × 100`. The overall risk is the average. Full details are on the site's "How it works" page and in [`js/score.js`](js/score.js).
+- World Bank estimates (about −2.5 to +2.5) become a risk from 0 to 100: `risk = (2.5 − estimate) ÷ 5 × 100`.
+- V-Dem indices (0 clean to 1 corrupt) become a risk with `risk = index × 100`.
+- The overall risk is the average of the three factors. The site shows when the two sources disagree.
+- The power tool multiplies each position's power (0–10) by V-Dem's corruption index for its branch of government (executive, public sector, or overall).
+
+The current method is **version 1.1.0** (see [CHANGELOG.md](CHANGELOG.md)). Full details are on the site's "How it works" page and in [`js/score.js`](js/score.js), and the formula is covered by automated tests in [`tests/`](tests/).
 
 Other trusted scores, such as Transparency International's CPI and RSF's World Press Freedom Index, are **shown exactly as published**. Their licenses don't allow modified versions, so they aren't part of the calculation.
 
@@ -52,7 +61,10 @@ It's plain HTML, CSS and JavaScript, with no build step and nothing to install.
 - **Any system with Python:** `python -m http.server 8080`
 - **Any system with Node:** `npx serve .`
 
-Check the data files: `node tools/check-data.mjs` (the same checks run on the site's Verification page and on every pull request).
+Checks (they also run automatically on every pull request):
+
+- `npm run check` (or `node tools/check-data.mjs`): validates the data files, the same checks as the site's Verification page.
+- `npm test` (or `node tests/run.mjs`): tests the formula, the data checks, the search and the report relay. No Node? Open `tests/run.html` through the local server instead.
 
 ## Project layout
 
@@ -61,7 +73,8 @@ index.html            the site (single page)
 css/style.css         styles
 js/app.js             pages and rendering
 js/score.js           the scoring formula (start here to understand the method)
-js/data.js            loads repository data + live World Bank data
+js/data.js            loads repository data + live World Bank and V-Dem data
+js/search.js          country search (all languages, typos, Arabic letter variants)
 js/i18n.js            language switching
 js/validate.js        data checks, shared by the site and the GitHub check
 js/config.js          repository address and report relay address
@@ -73,7 +86,9 @@ data/countries.json   extra details for some countries (system of government)
 data/positions.json   positions and their power levels (placeholder, open for discussion)
 data/snapshots/       yearly scores from sources without an API (CPI, RSF)
 data/local/           local details per country (audit bodies, communes, power chains)
-tools/                local server and the data-check script
+tools/                local server, data check, yearly CPI/RSF import
+tests/                automated tests (run in Node or in a browser)
+docs/                 screenshot used in this README
 ```
 
 ## Contributing
@@ -82,4 +97,16 @@ You don't need to be a programmer. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Code: [MIT](LICENSE). Written documentation: CC BY 4.0. Each dataset keeps its publisher's license (see `data/sources.json`).
+- **Code:** [MIT](LICENSE).
+- **Written documentation:** CC BY 4.0.
+- **Combined scores:** they're built partly from V-Dem data, which is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), so the scores the site calculates are shared under **CC BY-SA 4.0** too. If you reuse them, credit PowerCheck, the World Bank and V-Dem, and share your version under the same licence.
+- **Each dataset** keeps its publisher's licence (see `data/sources.json`). Transparency International's CPI and RSF's index are shown as published, with credit, and are not modified.
+
+### Data credits
+
+- World Bank, *Worldwide Governance Indicators* (CC BY 4.0).
+- Coppedge et al. 2026. *V-Dem Country-Year Dataset v16*. Varieties of Democracy (V-Dem) Project. https://doi.org/10.23696/vdemds26 (CC BY-SA 4.0), via Our World in Data.
+- Transparency International, *Corruption Perceptions Index 2025* (CC BY-ND 4.0), shown as published.
+- Reporters Without Borders (RSF), *World Press Freedom Index 2026*, shown as published, credited "Reporters Without Borders / RSF.org".
+
+To cite PowerCheck itself, see [CITATION.cff](CITATION.cff).

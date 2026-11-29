@@ -4,6 +4,11 @@
 // Names and explanations shown to visitors live in locales/*.json
 // under factor.<id>.name / factor.<id>.explains and level.<id>.
 
+// Version of the scoring method. Change it whenever the formula, weights, thresholds or
+// sources change, and describe the change in CHANGELOG.md, so every score can be traced
+// to the method that produced it.
+export const METHOD_VERSION = '1.1.0';
+
 // Each factor uses one or more sources. WGI estimates run from about -2.5 (worst)
 // to +2.5 (best), 0 being the world average. V-Dem indices run from 0 (clean) to 1 (corrupt).
 export const FACTORS = [

@@ -1,5 +1,5 @@
 # Personal or machine-specific files that must never be published
-.claude/settings.local.json
+.claude/
 *.local.json
 .env
 .env.*

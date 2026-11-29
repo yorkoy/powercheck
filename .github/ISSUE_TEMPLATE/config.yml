@@ -1,1 +1,11 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Report a corruption case safely
+    url: https://yorkoy.github.io/powercheck/#/safe
+    about: Don't post corruption cases here. This page lists organisations that can protect you.
+  - name: Ask a question or discuss the method
+    url: https://github.com/yorkoy/powercheck/discussions
+    about: Questions, ideas and debates about weights, thresholds or sources.
+  - name: No GitHub account? Use the site's report form
+    url: https://yorkoy.github.io/powercheck/#/report
+    about: Anonymous, no account needed.

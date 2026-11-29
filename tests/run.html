@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PowerCheck tests</title></head>
+<body style="font-family: ui-monospace, Consolas, monospace; white-space: pre-wrap; padding: 1rem">
+<script type="module">
+  import { runAll } from './run.mjs';
+  const out = [];
+  const failed = await runAll((line) => out.push(line));
+  out.push(failed ? `\n${failed} test(s) failed` : '\nAll tests passed');
+  document.body.textContent = out.join('\n');
+  document.title = failed ? 'Tests FAILED' : 'Tests passed';
+</script>
+</body>
+</html>
