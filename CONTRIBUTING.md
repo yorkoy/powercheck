@@ -54,13 +54,16 @@ If a publisher uses a country code that differs from the World Bank's (as the CP
 
 ## Before you open a pull request
 
-Run the data check (needs Node.js):
+Run the checks (needs Node.js 22 or newer):
 
 ```
-node tools/check-data.mjs
+npm run check
+npm test
 ```
 
-The same check runs automatically on every pull request and must pass before merging. Data or method changes need at least one review.
+No Node.js? Start the local server and open `http://localhost:8080/tests/run.html` to run the tests in your browser.
+
+Both run automatically on every pull request and must pass before merging. Data or method changes need at least one review. If you change the scoring method, update `METHOD_VERSION` in `js/score.js` and add an entry to `CHANGELOG.md`.
 
 ## Staying anonymous
 

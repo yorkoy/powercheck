@@ -53,8 +53,8 @@ export default {
     const type = Object.hasOwn(TYPES, r.type) ? r.type : 'other';
     const lang = LANGS.has(r.lang) ? r.lang : 'en';
     const message = clean(r.message, 4000);
-    const page = clean(r.page, 200);
-    const link = clean(r.link, 500);
+    const page = clean(r.page, 200, true);
+    const link = clean(r.link, 500, true);
     if (message.length < 15) return reply(400, { error: 'Message too short' });
     if (link && !/^https?:\/\/\S+$/.test(link)) return reply(400, { error: 'Invalid link' });
 
@@ -135,10 +135,15 @@ async function overCap(env) {
 }
 
 // Trim, cut to length, remove things that could identify the reporter or ping people.
-function clean(v, max) {
+// singleLine: fields shown on one line (page, link) can't contain line breaks,
+// so they can't add fake lines like "**Type:** Approved" outside the quoted report.
+function clean(v, max, singleLine = false) {
   if (typeof v !== 'string') return '';
+  if (singleLine) v = v.replace(/[\r\n\u2028\u2029]+/g, ' ');
   return v
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    // Invisible direction controls can disguise text (e.g. make "exe.png" look like "gnp.exe").
+    .replace(/[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email removed]')
     .replace(/(?:\+?\d[\d\s().-]{7,}\d)/g, (m) => (m.replace(/\D/g, '').length >= 8 ? '[number removed]' : m))
     .replace(/@(?=\w)/g, '@​')
