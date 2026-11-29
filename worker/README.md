@@ -19,7 +19,7 @@ Use the project's pseudonymous identity for every account below.
    - Permissions: **Issues: Read and write** (nothing else)
    - Copy the token. You'll paste it in step 3.
 
-2. **Create the labels** in the repository (Issues → Labels): `from-site`, `type:error`, `type:data`, `type:source`, `type:confirm`, `type:translation`, `type:other`.
+2. **Optional: create the labels** in the repository (Issues → Labels): `from-site`, `type:error`, `type:data`, `type:source`, `type:confirm`, `type:translation`, `type:other`. If they don't exist, reports are still filed, just without labels.
 
 3. **Create the Worker** with a free Cloudflare account, signed up with the project email.
    - Workers & Pages → Create → Create Worker → name it `powercheck-reports` → Deploy.

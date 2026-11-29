@@ -3,8 +3,8 @@ main = "report-relay.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-GITHUB_REPO = "your-pseudonym/powercheck"
-ALLOWED_ORIGIN = "https://your-pseudonym.github.io"
+GITHUB_REPO = "yorkoy/powercheck"
+ALLOWED_ORIGIN = "https://yorkoy.github.io"
 
 # GITHUB_TOKEN is a secret: set it with `npx wrangler secret put GITHUB_TOKEN`
 # or in the Cloudflare dashboard (Settings > Variables and Secrets > Encrypt).

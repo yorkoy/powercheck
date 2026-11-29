@@ -69,7 +69,7 @@ export default {
       message.split('\n').map((l) => `> ${l}`).join('\n'),
     ].filter((x) => x !== null).join('\n');
 
-    const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
+    const createIssue = (labels) => fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
@@ -78,8 +78,11 @@ export default {
         'User-Agent': 'powercheck-report-relay',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ title, body, labels: ['from-site', `type:${type}`] }),
+      body: JSON.stringify(labels ? { title, body, labels } : { title, body }),
     });
+    let res = await createIssue(['from-site', `type:${type}`]);
+    // If the labels can't be applied (for example, they don't exist yet), file it without them.
+    if (res.status === 422 || res.status === 403) res = await createIssue(null);
     if (!res.ok) return reply(502, { error: 'Could not file the report right now' });
     const issue = await res.json();
     return reply(201, { ok: true, url: issue.html_url });
