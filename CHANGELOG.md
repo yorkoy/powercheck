@@ -4,6 +4,14 @@ Changes to the site, and especially to the **scoring method**, are listed here s
 
 Versions follow `MAJOR.MINOR.PATCH`: a new **major** version changes scores substantially (new formula), a **minor** version adds sources or changes weights or thresholds, a **patch** fixes errors without changing the method.
 
+## Unreleased
+
+### Site (no change to the scoring method)
+- Link previews: Open Graph and Twitter tags with a 1200×630 preview image (`docs/og-image.png`, source `docs/og-card.html`).
+- Structured data (JSON-LD): Organization, WebSite and Dataset (licence CC BY-SA 4.0), without naming any person.
+- Static summary in the page for search engines and AI assistants that don't run JavaScript (212 readable words instead of 33), canonical URL, translated page description, `llms.txt`.
+- Automated SEO checks added to the tests.
+
 ## 1.1.0 (2026-11-30)
 
 ### Method

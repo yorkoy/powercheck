@@ -306,6 +306,7 @@
     "toc.power": "Qui a du pouvoir sur vous",
     "method.version": "Version de la méthode {v}",
     "method.changelog": "Ce qui a changé",
+    "site.description": "Site open source et sans but lucratif qui montre à quel point le pouvoir est contrôlé dans chaque pays, à partir de données internationales fiables uniquement. Chaque chiffre renvoie à sa source.",
     "about.title": "À propos",
     "about.lead": "{site} est un projet open source et sans but lucratif. Il montre dans quelle mesure le pouvoir est contrôlé dans chaque pays, en n'utilisant que des données internationales fiables.",
     "about.indepTitle": "Indépendance",

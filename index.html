@@ -7,8 +7,72 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.worldbank.org https://ourworldindata.org https://powercheck-reports.powercheck-relay.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
   <!-- Privacy: never tell other websites which page a visitor came from. -->
   <meta name="referrer" content="no-referrer">
-  <title>PowerCheck</title>
+  <title>PowerCheck: corruption risk for every country, from trusted data</title>
   <meta name="description" content="Open-source, non-profit site showing how well power is checked in each country, using only trusted international data. Every number links to its source.">
+  <link rel="canonical" href="https://yorkoy.github.io/powercheck/">
+
+  <!-- Link previews (Reddit, X, WhatsApp, email…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PowerCheck">
+  <meta property="og:title" content="PowerCheck: how well is power checked?">
+  <meta property="og:description" content="Corruption risk for 217 countries, from trusted public data (World Bank, V-Dem). Every number links to its source. Open source, non-profit, in English, French and Arabic.">
+  <meta property="og:url" content="https://yorkoy.github.io/powercheck/">
+  <meta property="og:image" content="https://yorkoy.github.io/powercheck/docs/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PowerCheck: How well is power checked? Corruption risk for 217 countries, from trusted public data.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="ar_MA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PowerCheck: how well is power checked?">
+  <meta name="twitter:description" content="Corruption risk for 217 countries, from trusted public data. Every number links to its source.">
+  <meta name="twitter:image" content="https://yorkoy.github.io/powercheck/docs/og-image.png">
+
+  <!-- Structured data for search engines (data only, never executed) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://yorkoy.github.io/powercheck/#org",
+        "name": "PowerCheck",
+        "url": "https://yorkoy.github.io/powercheck/",
+        "logo": "https://yorkoy.github.io/powercheck/docs/og-image.png",
+        "description": "Open-source, non-profit civic data project run by volunteers.",
+        "sameAs": ["https://github.com/yorkoy/powercheck"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://yorkoy.github.io/powercheck/#website",
+        "name": "PowerCheck",
+        "url": "https://yorkoy.github.io/powercheck/",
+        "inLanguage": ["en", "fr", "ar"],
+        "publisher": { "@id": "https://yorkoy.github.io/powercheck/#org" },
+        "description": "How well is power checked in each country? Corruption risk from trusted public data, with every number linked to its source."
+      },
+      {
+        "@type": "Dataset",
+        "name": "PowerCheck country corruption-risk scores",
+        "description": "Corruption-risk scores for about 217 countries and territories, calculated with one public formula from the World Bank's Worldwide Governance Indicators and V-Dem's corruption indices. Each score links to its sources, shows whether sources agree, and states its limits. Method version 1.1.0; a version 2.0 is under public discussion.",
+        "url": "https://yorkoy.github.io/powercheck/",
+        "sameAs": "https://github.com/yorkoy/powercheck",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "isAccessibleForFree": true,
+        "creator": { "@id": "https://yorkoy.github.io/powercheck/#org" },
+        "keywords": ["corruption", "governance", "rule of law", "transparency", "open data", "V-Dem", "Worldwide Governance Indicators"],
+        "spatialCoverage": { "@type": "Place", "name": "Worldwide" },
+        "temporalCoverage": "2025",
+        "variableMeasured": ["Corruption risk (0–100)", "Control of Corruption", "Rule of Law", "Voice and Accountability", "Political Corruption Index"],
+        "isBasedOn": [
+          "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+          "https://v-dem.net/data/the-v-dem-dataset/"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23205c4b' stroke-width='3'/%3E%3Cpath d='M10 16l4 4 8-8' fill='none' stroke='%23205c4b' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -32,7 +96,17 @@
   </header>
   <div class="translation-banner" id="translation-banner" hidden></div>
   <main id="main" class="wrap" tabindex="-1">
-    <p class="muted">Loading…</p>
+    <!-- Shown until the app loads, and the only content crawlers that don't run JavaScript can read. -->
+    <h1>How well is power checked?</h1>
+    <p class="lead">PowerCheck shows the corruption risk of about 217 countries and territories, calculated with one public formula from trusted international data: the World Bank's Worldwide Governance Indicators and V-Dem's corruption indices. Transparency International's Corruption Perceptions Index and RSF's World Press Freedom Index are shown alongside, exactly as published.</p>
+    <ul>
+      <li>Every number links to its original source, and a verification page runs the data checks live.</li>
+      <li>The same formula is used for every country; the site shows when sources disagree and states the limits of each result.</li>
+      <li>"Who has power over you": for positions such as police officer, judge or minister, how much power they hold and how well it's checked in each country.</li>
+      <li>Open source, non-profit, no ads, no tracking, no accounts. Available in English, French and Arabic.</li>
+    </ul>
+    <p>Learn <a href="#/method">how the score works</a>, check <a href="#/verify">the verification page</a>, or read the code and method on <a href="https://github.com/yorkoy/powercheck">GitHub</a>.</p>
+    <p class="muted">Loading live data…</p>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -40,7 +114,7 @@
       <p class="muted" data-i18n="footer.line2"></p>
     </div>
   </footer>
-  <noscript><p class="wrap">This site needs JavaScript to load live data from the World Bank.</p></noscript>
+  <noscript><p class="wrap">The scores are calculated live in your browser from World Bank and V-Dem data, so this site needs JavaScript. The method, data and code are all public on <a href="https://github.com/yorkoy/powercheck">GitHub</a>.</p></noscript>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
