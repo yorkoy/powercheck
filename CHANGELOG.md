@@ -12,6 +12,10 @@ Versions follow `MAJOR.MINOR.PATCH`: a new **major** version changes scores subs
 - Static summary in the page for search engines and AI assistants that don't run JavaScript (212 readable words instead of 33), canonical URL, translated page description, `llms.txt`.
 - Automated SEO checks added to the tests.
 
+### Data integrity
+- Each CPI and RSF snapshot now records the official file's address, size and SHA-256 fingerprint, shown on the Verification page with instructions to check it. Re-importing the official files on 2026-11-30 produced identical scores.
+- The data check refuses snapshots without a fingerprint.
+
 ## 1.1.0 (2026-11-30)
 
 ### Method

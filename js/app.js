@@ -504,9 +504,10 @@ async function viewVerify(repo) {
     <div class="table-wrap"><table><thead><tr><th>${esc(t('method.colSource'))}</th><th>${esc(t('verify.colCountries'))}</th><th>${esc(t('verify.colHow'))}</th></tr></thead><tbody>
       ${repo.snapshots.map((s) => {
         const src = repo.sources.sources.find((x) => x.id === s.source);
-        return `<tr><td class="small" dir="ltr">${esc(src?.name)} ${esc(s.year)}</td><td class="small">${esc(String(s.values.length))}</td><td class="small" dir="ltr">${esc(s.checked.how)} ${s.checked.dataUrl ? ext(s.checked.dataUrl, t('verify.officialFile')) : ''} ${ext(s.checked.checkUrl, t('verify.official'))}</td></tr>`;
+        return `<tr><td class="small" dir="ltr">${esc(src?.name)} ${esc(s.year)}</td><td class="small">${esc(String(s.values.length))}</td><td class="small" dir="ltr">${esc(s.checked.how)} ${s.checked.dataUrl ? ext(s.checked.dataUrl, t('verify.officialFile')) : ''} ${ext(s.checked.checkUrl, t('verify.official'))}${s.checked.file ? `<br><span class="muted">${esc(s.checked.file.name)} · ${esc(String(s.checked.file.bytes))} bytes · SHA-256 <code class="hash">${esc(s.checked.file.sha256)}</code></span>` : ''}</td></tr>`;
       }).join('')}
     </tbody></table></div>
+    <p class="small muted" style="margin-top:.5rem">${esc(t('verify.checksumHow'))} <code dir="ltr">Get-FileHash FILE -Algorithm SHA256</code> · <code dir="ltr">shasum -a 256 FILE</code></p>
     <p class="small">${tm('common.seeWrong', { link: reportLink({ type: 'error' }, 'common.reportIt') })}</p>`;
 
   try {

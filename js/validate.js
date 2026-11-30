@@ -54,6 +54,12 @@ export function validateAll({ sources, countries, positions, snapshots, local, l
     const { min, max } = snap.scale ?? {};
     if (typeof min !== 'number' || typeof max !== 'number') err(file, 'Missing scale min/max');
     if (!isHttps(snap.checked?.checkUrl)) err(file, 'Missing a link where the numbers can be checked');
+    // Fingerprint of the exact official file the numbers came from, so anyone can verify it.
+    const f = snap.checked?.file;
+    if (!isHttps(snap.checked?.dataUrl)) err(file, 'Missing the https address of the official data file (checked.dataUrl)');
+    if (!f || !/^[0-9a-f]{64}$/.test(f.sha256 ?? '') || !Number.isInteger(f.bytes) || f.bytes <= 0 || !f.name) {
+      err(file, 'Missing the official file\'s fingerprint (checked.file: name, bytes, sha256); re-run tools/import-snapshots.ps1');
+    }
     if (snap.checked?.verified !== true) toVerify.push({ file, what: `All ${String(snap.source).toUpperCase()} ${snap.year} scores`, url: snap.checked?.checkUrl, how: snap.checked?.how });
     const seen = new Set();
     for (const v of snap.values ?? []) {
