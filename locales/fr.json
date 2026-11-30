@@ -307,6 +307,7 @@
     "method.version": "Version de la méthode {v}",
     "method.changelog": "Ce qui a changé",
     "site.description": "Site open source et sans but lucratif qui montre à quel point le pouvoir est contrôlé dans chaque pays, à partir de données internationales fiables uniquement. Chaque chiffre renvoie à sa source.",
+    "verify.checksumHow": "Pour vérifier qu'un fichier est bien celui que nous avons utilisé, téléchargez-le depuis l'adresse officielle et comparez son empreinte SHA-256 avec celle ci-dessus :",
     "about.title": "À propos",
     "about.lead": "{site} est un projet open source et sans but lucratif. Il montre dans quelle mesure le pouvoir est contrôlé dans chaque pays, en n'utilisant que des données internationales fiables.",
     "about.indepTitle": "Indépendance",

@@ -47,8 +47,10 @@ Transparency International publishes the CPI each February, and RSF publishes it
    ```
    powershell -ExecutionPolicy Bypass -File tools/import-snapshots.ps1 -CpiXlsx CPI2026_Results.xlsx -CpiYear 2026 -RsfCsv 2027.csv -RsfYear 2027
    ```
-3. Add the new files to `data/index.json`, replacing last year's.
+3. Add the new files to `data/index.json`, replacing last year's. The script records each official file's name, size and **SHA-256 fingerprint** in the snapshot (`checked.file`), and the data check refuses snapshots without one.
 4. Spot-check a few countries against the publishers' own pages, run `node tools/check-data.mjs`, and open a pull request.
+
+Anyone can check that a snapshot came from the official file: download the file from `checked.dataUrl` and compare its fingerprint with `checked.file.sha256` (Windows: `Get-FileHash FILE -Algorithm SHA256`; macOS/Linux: `shasum -a 256 FILE`). If the publisher later changes its file, the fingerprints won't match, which is worth reporting.
 
 If a publisher uses a country code that differs from the World Bank's (as the CPI does for Kosovo), add it to `$aliases` in the import script.
 

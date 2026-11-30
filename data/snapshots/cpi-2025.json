@@ -6,7 +6,9 @@
     "verified": true,
     "how": "Imported from Transparency International's official results spreadsheet (CPI2025_Results.xlsx) with tools/import-snapshots.ps1, then cross-checked against values read on official pages.",
     "checkUrl": "https://www.transparency.org/en/cpi/2025",
-    "date": "2026-11-29"
+    "dataUrl": "https://images.transparencycdn.org/images/CPI2025_Results.xlsx",
+    "file": { "name": "CPI2025_Results.xlsx", "bytes": 3071002, "sha256": "543a2ad438c4ba9a70367ee10a44a2565de7fae6bcd8a8db0c23d0b993e46e31" },
+    "date": "2026-11-30"
   },
   "values": [
     { "iso3": "DNK", "score": 89, "rank": 1 },

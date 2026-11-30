@@ -21,6 +21,11 @@ $inv = [System.Globalization.CultureInfo]::InvariantCulture
 $aliases = @{ 'KSV' = 'XKX' }   # Kosovo
 function Fix([string]$iso) { if ($aliases.ContainsKey($iso)) { $aliases[$iso] } else { $iso } }
 function J([string]$s) { '"' + ($s -replace '\\', '\\' -replace '"', '\"') + '"' }
+# Fingerprint of the exact official file used, so anyone can check they have the same file.
+function FileFacts([string]$path) {
+  $item = Get-Item (Resolve-Path $path)
+  @{ sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $item.FullName).Hash.ToLower(); bytes = $item.Length; name = $item.Name }
+}
 function Save([string]$rel, [string]$text) {
   $path = Join-Path $root $rel
   [System.IO.File]::WriteAllText($path, $text, [System.Text.UTF8Encoding]::new($false))
@@ -41,6 +46,7 @@ if ($CpiXlsx) {
     }
   }
   if ($values.Count -lt 150) { throw "CPI: only $($values.Count) countries found, expected about 180" }
+  $f = FileFacts $CpiXlsx
   Save "data/snapshots/cpi-$CpiYear.json" @"
 {
   "source": "cpi",
@@ -50,6 +56,8 @@ if ($CpiXlsx) {
     "verified": true,
     "how": "Imported from Transparency International's official results spreadsheet (CPI$($CpiYear)_Results.xlsx) with tools/import-snapshots.ps1, then cross-checked against values read on official pages.",
     "checkUrl": "https://www.transparency.org/en/cpi/$CpiYear",
+    "dataUrl": "https://images.transparencycdn.org/images/CPI$($CpiYear)_Results.xlsx",
+    "file": { "name": "$($f.name)", "bytes": $($f.bytes), "sha256": "$($f.sha256)" },
     "date": "$today"
   },
   "values": [
@@ -77,6 +85,7 @@ if ($RsfCsv) {
     "    { `"iso3`": `"$iso`", `"score`": $score, `"rank`": $([int]$r.Rank)$url,`n      `"indicators`": { `"political`": $([int]$r.Rank_Pol), `"economic`": $([int]$r.Rank_Eco), `"legal`": $([int]$r.Rank_Leg), `"social`": $([int]$r.Rank_Soc), `"security`": $([int]$r.Rank_Saf) } }"
   }
   if ($values.Count -lt 150) { throw "RSF: only $($values.Count) countries found, expected about 180" }
+  $f = FileFacts $RsfCsv
   Save "data/snapshots/rsf-$RsfYear.json" @"
 {
   "source": "rsf",
@@ -87,6 +96,7 @@ if ($RsfCsv) {
     "how": "Imported from RSF's official data file ($RsfYear.csv) with tools/import-snapshots.ps1, then cross-checked against RSF country pages.",
     "checkUrl": "https://rsf.org/en/index",
     "dataUrl": "https://rsf.org/sites/default/files/import_classement/$RsfYear.csv",
+    "file": { "name": "$($f.name)", "bytes": $($f.bytes), "sha256": "$($f.sha256)" },
     "date": "$today"
   },
   "values": [

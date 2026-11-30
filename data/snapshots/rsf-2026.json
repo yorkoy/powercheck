@@ -7,7 +7,8 @@
     "how": "Imported from RSF's official data file (2026.csv) with tools/import-snapshots.ps1, then cross-checked against RSF country pages.",
     "checkUrl": "https://rsf.org/en/index",
     "dataUrl": "https://rsf.org/sites/default/files/import_classement/2026.csv",
-    "date": "2026-11-29"
+    "file": { "name": "2026.csv", "bytes": 26930, "sha256": "65ec7bd9b9740e0f51e9b4eea585030b2226c1a96938ec06a4cbbdbd2639aae2" },
+    "date": "2026-11-30"
   },
   "values": [
     { "iso3": "NOR", "score": 92.72, "rank": 1,
