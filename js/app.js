@@ -1,4 +1,4 @@
-import { loadRepoData, loadAllLocales, loadCountryList, loadWgiLatest, loadWgiTrend, wgiCheckUrl, loadVdemLatest, vdemChartUrl, VDEM_INDICATORS } from './data.js';
+import { loadRepoData, loadAllLocales, loadCountryList, loadWgiLatest, loadWgiTrend, wgiCheckUrl, loadVdemLatest, vdemChartUrl, VDEM_INDICATORS, loadWorldMap } from './data.js';
 import { FACTORS, LEVELS, AGREEMENT, METHOD_VERSION, scoreCountry, uncheckedPower, powerLevel, toRisk, branchCorruption } from './score.js';
 
 // V-Dem is optional at runtime: if it can't be reached, scores fall back to World Bank data alone and the page says so.
@@ -107,6 +107,14 @@ async function viewHome(repo) {
   main.innerHTML = `
     <h1>${esc(t('home.title'))}</h1>
     <p class="lead">${esc(t('home.lead'))}</p>
+    <figure class="worldmap" id="worldmap">
+      <div class="map-frame" id="map-frame"><p class="muted small">${esc(t('common.loading'))}</p></div>
+      <div class="map-tip" id="map-tip" role="status" hidden></div>
+      <figcaption>
+        <div class="map-legend">${[...LEVELS, { id: 'unknown', tone: 'unknown' }].map((l) => `<span><i class="swatch tone-${l.tone}"></i>${esc(lvlName(l))}</span>`).join('')}</div>
+        <p class="muted small" style="margin:.25rem 0 0">${esc(t('map.note'))}</p>
+      </figcaption>
+    </figure>
     <form class="search" role="search" id="search">
       <label for="q" class="skip">${esc(t('home.searchLabel'))}</label>
       <input type="search" id="q" placeholder="${esc(t('home.searchPlaceholder'))}" autocomplete="off">
@@ -161,20 +169,71 @@ async function viewHome(repo) {
     else if (!best.length) msg.textContent = t('home.noMatch', { q: raw });
   });
 
+  const scores = new Map();
+  const mapReady = drawWorldMap(byIso, scores).catch((e) => {
+    const frame = document.getElementById('map-frame');
+    if (frame) frame.innerHTML = `<p class="muted small">${esc(t('map.error'))}</p>`;
+    console.warn('map', e);
+  });
+
   try {
     const [{ data }, vd] = await Promise.all([loadWgiLatest(), loadVdemSafe()]);
     for (const c of named) {
       const s = scoreCountry(data[c.iso3], vd?.data[c.iso3]);
+      scores.set(c.iso3, s);
       const b = main.querySelector(`[data-level="${c.iso3}"]`);
       if (!b) return; // page changed meanwhile
       b.className = `badge tone-${s.level.tone}`;
       b.textContent = lvlName(s.level);
       main.querySelector(`[data-risk="${c.iso3}"]`).textContent = s.overall != null ? num(s.overall) : '';
     }
+    await mapReady;
+    colourWorldMap(scores);
   } catch (e) {
     main.querySelectorAll('[data-level]').forEach((el) => { el.textContent = '?'; });
     msg.textContent = t('error.wbTitle');
   }
+}
+
+// ---------- world map ----------
+// Territories whose status is disputed: shown neutrally (grey, dashed), never coloured.
+const DISPUTED = new Set(['ESH', 'CYN', 'SOL']);
+
+async function drawWorldMap(byIso, scores) {
+  const map = await loadWorldMap();
+  const frame = document.getElementById('map-frame');
+  if (!frame) return;
+  frame.innerHTML = `<svg viewBox="${esc(map.viewBox)}" dir="ltr" role="img" aria-label="${esc(t('map.aria'))}" focusable="false">${map.countries.map((c) => {
+    const known = byIso.has(c.iso3);
+    const cls = DISPUTED.has(c.iso3) ? 'disputed' : known ? 'country' : 'nodata';
+    return `<path class="${cls}" data-iso="${esc(c.iso3)}" data-name="${esc(known ? byIso.get(c.iso3).label : c.name)}" d="${esc(c.d)}"></path>`;
+  }).join('')}</svg>`;
+
+  const svg = frame.querySelector('svg'), tip = document.getElementById('map-tip'), fig = document.getElementById('worldmap');
+  const show = (path, ev) => {
+    const iso = path.dataset.iso, s = scores.get(iso);
+    const line2 = DISPUTED.has(iso) ? t('map.disputed') : !byIso.has(iso) ? t('map.noData') : s ? `${lvlName(s.level)}${s.overall != null ? ` · ${num(s.overall)}/100` : ''}` : t('common.loading');
+    tip.innerHTML = `<strong>${esc(path.dataset.name)}</strong><br><span class="small">${esc(line2)}</span>`;
+    tip.hidden = false;
+    const box = fig.getBoundingClientRect();
+    const x = Math.min(Math.max(ev.clientX - box.left + 12, 0), box.width - tip.offsetWidth);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${ev.clientY - box.top + 12}px`;
+  };
+  svg.addEventListener('pointermove', (ev) => { const p = ev.target.closest('path'); if (p) show(p, ev); else tip.hidden = true; });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+  svg.addEventListener('click', (ev) => {
+    const p = ev.target.closest('path.country');
+    if (p) location.hash = `#/country/${p.dataset.iso}`;
+  });
+  if (scores.size) colourWorldMap(scores);
+}
+
+function colourWorldMap(scores) {
+  document.querySelectorAll('#map-frame path.country').forEach((p) => {
+    const s = scores.get(p.dataset.iso);
+    p.setAttribute('class', `country tone-${s ? s.level.tone : 'unknown'}`);
+  });
 }
 
 // ---------- country ----------
