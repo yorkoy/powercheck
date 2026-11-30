@@ -109,4 +109,6 @@ You don't need to be a programmer. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - Transparency International, *Corruption Perceptions Index 2025* (CC BY-ND 4.0), shown as published.
 - Reporters Without Borders (RSF), *World Press Freedom Index 2026*, shown as published, credited "Reporters Without Borders / RSF.org".
 
+- World map: [Natural Earth](https://www.naturalearthdata.com/) 1:110m countries (public domain), converted with `tools/build-map.mjs`. Borders don't imply any position.
+
 To cite PowerCheck itself, see [CITATION.cff](CITATION.cff).

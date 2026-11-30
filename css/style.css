@@ -155,3 +155,24 @@ ul.sources li { padding: 2px 0; }
 
 /* Long checksums wrap instead of stretching the table */
 code.hash { word-break: break-all; font-size: .8em; }
+
+/* World map on the home page */
+.worldmap { position: relative; margin: 1.25rem 0 0; }
+.map-frame { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+.map-frame svg { display: block; width: 100%; height: auto; }
+.map-frame path { fill: var(--unknown-bg); stroke: var(--surface); stroke-width: .5; vector-effect: non-scaling-stroke; transition: opacity .15s; }
+.map-frame path.country { cursor: pointer; }
+.map-frame path.tone-good { fill: var(--good); }
+.map-frame path.tone-mid { fill: var(--mid); }
+.map-frame path.tone-bad { fill: var(--bad); }
+.map-frame path.tone-worst { fill: var(--worst); }
+.map-frame path.country:hover { stroke: var(--ink); stroke-width: 1.2; }
+.map-frame path.nodata { fill: var(--unknown-bg); opacity: .6; }
+.map-frame path.disputed { fill: var(--unknown-bg); stroke: var(--ink-3); stroke-dasharray: 2 2; }
+.map-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .9rem; box-shadow: 0 4px 14px rgba(0,0,0,.12); max-width: 240px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: .5rem; font-size: .85rem; color: var(--ink-2); }
+.map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.swatch.tone-good { background: var(--good); } .swatch.tone-mid { background: var(--mid); }
+.swatch.tone-bad { background: var(--bad); } .swatch.tone-worst { background: var(--worst); }
+.swatch.tone-unknown { background: var(--unknown-bg); border: 1px solid var(--line); }

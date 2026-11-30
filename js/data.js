@@ -27,6 +27,13 @@ export async function loadRepoData() {
   return cache;
 }
 
+// Compact world map (built by tools/build-map.mjs from Natural Earth, public domain).
+let worldMap = null;
+export function loadWorldMap() {
+  worldMap ??= getJson('data/world-map.json').catch((e) => { worldMap = null; throw e; });
+  return worldMap;
+}
+
 // All locale files, for the Verification page and the data check.
 export async function loadAllLocales(index) {
   const entries = await Promise.all(index.locales.map(async (p) => [p.match(/(\w+)\.json$/)[1], await getJson(p)]));
