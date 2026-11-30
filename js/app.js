@@ -35,6 +35,7 @@ function setTitle(s) { document.title = s ? `${s} · ${SITE_NAME}` : `${SITE_NAM
 
 function renderChrome(route) {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('site.description'));
   document.querySelectorAll('nav a').forEach((a) => {
     const r = a.getAttribute('href').slice(2).split(/[/?]/)[0];
     if (r === route || (r === '' && route === 'country')) a.setAttribute('aria-current', 'page');

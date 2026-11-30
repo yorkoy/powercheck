@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PowerCheck preview card</title>
+<!-- Source of docs/og-image.png (the 1200×630 link preview). To regenerate on Windows:
+     msedge --headless=new --window-size=1200,630 --screenshot=docs/og-image.png http://localhost:8080/docs/og-card.html -->
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #fbfaf7; color: #1c1b19; font-family: "Segoe UI", system-ui, sans-serif; display: flex; }
+  .wrap { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; width: 100%; box-sizing: border-box; }
+  .brand { display: flex; align-items: center; gap: 18px; font-size: 34px; font-weight: 700; color: #205c4b; }
+  .brand svg { width: 52px; height: 52px; }
+  h1 { font-size: 72px; line-height: 1.05; margin: 0; font-weight: 700; letter-spacing: -1px; }
+  p { font-size: 30px; line-height: 1.4; margin: 18px 0 0; color: #55534e; max-width: 960px; }
+  .row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .chips { display: flex; gap: 12px; }
+  .chip { font-size: 24px; padding: 8px 18px; border-radius: 999px; border: 2px solid #e4e1da; background: #fff; }
+  .chip.hi { color: #b2501f; background: #f9e6dc; border-color: #f9e6dc; font-weight: 600; }
+  .url { font-size: 26px; color: #205c4b; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="align-items:center">
+    <div class="brand"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#205c4b" stroke-width="3"/><path d="M10 16l4 4 8-8" fill="none" stroke="#205c4b" stroke-width="3"/></svg>PowerCheck</div>
+    <div class="url">yorkoy.github.io/powercheck</div>
+  </div>
+  <div>
+    <h1>How well is power checked?</h1>
+    <p>Corruption risk for 217 countries, from trusted public data. Every number links to its source.</p>
+  </div>
+  <div class="chips"><span class="chip">English</span><span class="chip">Français</span><span class="chip">العربية</span><span class="chip hi">Open source · Non-profit</span></div>
+</div>
+</body>
+</html>

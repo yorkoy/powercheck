@@ -1,0 +1,22 @@
+# PowerCheck
+
+> Open-source, non-profit site showing the corruption risk of about 217 countries and territories, calculated with one public formula from trusted international data (World Bank Worldwide Governance Indicators and V-Dem). Every number links to its source. Available in English, French and Arabic.
+
+Key facts:
+- Corruption risk is on a 0–100 scale where higher means more risk and 50 is the world average. It is a rescaled estimate, not a probability or a percentage of corrupt officials.
+- Method version 1.1.0: average of three factors. "Abuse of public power" (average of World Bank Control of Corruption and V-Dem Political Corruption Index), "Weak checks and justice" (World Bank Rule of Law) and "Hidden power" (World Bank Voice and Accountability).
+- A method 2.0 is under public discussion: corruption-only headline score, uncertainty ranges, and a validation page.
+- Transparency International's CPI and RSF's World Press Freedom Index are shown as published, not used in the score (their licences forbid derived versions).
+- The site never scores or accuses specific people or institutions. Results describe risk from published data, not proof about anyone.
+- Combined scores are shared under CC BY-SA 4.0 because they use V-Dem data. Code is MIT.
+
+## Pages
+- [Home and country list](https://yorkoy.github.io/powercheck/)
+- [How the score works](https://yorkoy.github.io/powercheck/#/method)
+- [Verification of the data](https://yorkoy.github.io/powercheck/#/verify)
+- [Report a corruption case safely](https://yorkoy.github.io/powercheck/#/safe)
+
+## Source and documentation
+- [Code, data and documentation](https://github.com/yorkoy/powercheck)
+- [Changelog (method versions)](https://github.com/yorkoy/powercheck/blob/main/CHANGELOG.md)
+- [Method 2.0 proposal](https://github.com/yorkoy/powercheck/blob/main/docs/method-2.0-proposal.md)

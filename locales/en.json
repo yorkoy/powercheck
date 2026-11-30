@@ -306,6 +306,7 @@
     "toc.power": "Who has power over you",
     "method.version": "Method version {v}",
     "method.changelog": "What changed",
+    "site.description": "Open-source, non-profit site showing how well power is checked in each country, using only trusted international data. Every number links to its source.",
     "about.title": "About",
     "about.lead": "{site} is an open-source, non-profit project. It shows how well power is checked in each country, using only trusted international data.",
     "about.indepTitle": "Independence",

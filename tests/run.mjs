@@ -2,7 +2,7 @@
 // In a browser: open tests/run.html through the local server.
 import { run } from './harness.mjs';
 
-export const files = ['./score.test.mjs', './validate.test.mjs', './search.test.mjs', './relay.test.mjs'];
+export const files = ['./score.test.mjs', './validate.test.mjs', './search.test.mjs', './relay.test.mjs', './seo.test.mjs'];
 
 export async function runAll(log = console.log) {
   let failed = 0;
